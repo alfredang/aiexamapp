@@ -13,6 +13,7 @@ struct RootView: View {
 }
 
 struct MainTabView: View {
+    @EnvironmentObject private var session: SessionStore
     @State private var tab = MainTabView.startTab
 
     private static var startTab: Int {
@@ -36,5 +37,11 @@ struct MainTabView: View {
                 .tag(2)
         }
         .tint(Theme.primary)
+        .alert("Unlock with \(Biometrics.name)?", isPresented: $session.offerBiometrics) {
+            Button("Turn on") { Task { await session.setBiometricUnlock(true) } }
+            Button("Not now", role: .cancel) { Task { await session.setBiometricUnlock(false) } }
+        } message: {
+            Text("Use \(Biometrics.name) to open AI Exams, so no one else can see your exams on this device. You can change this in Account.")
+        }
     }
 }

@@ -8,6 +8,25 @@ land here, not in App Store Connect.
 
 ## [Unreleased]
 
+## [1.8] - 2026-12-04 (build 21)
+
+**What's New (user-facing):**
+> Unlock AI Exams with Face ID, and choose how long you stay signed in: 1, 3, 7 or 30 days.
+
+### Added
+- Face ID unlock (Touch ID on devices that have it, with your passcode as a fallback).
+  Turn it on in Account > Security, or when asked after you sign in. When it is on,
+  the app asks for Face ID when it opens and after 30 seconds or more in the background,
+  including over an exam in progress. Sign out is always available on the lock screen.
+- Stay signed in for 1, 3, 7 or 30 days (default 30), in Account > Security or on the
+  sign-in screen. Account shows when your sign-in ends; changing it counts from now.
+- Practice exams opened from the TC LMS app sign you in to the same account
+  (`aiexams://signin` link). This starts working once the website's matching update is live.
+
+### Unchanged
+- Sign in with an emailed 6-digit code, Sign in with Apple, Sign in with Google, and
+  password sign-in for the review account.
+
 ## [1.7] - 2026-11-23 (build 20)
 
 **What's New (user-facing):**

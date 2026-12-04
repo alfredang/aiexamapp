@@ -28,6 +28,8 @@ struct AccountView: View {
                         .foregroundStyle(Theme.mutedInk)
                 }
 
+                securitySection
+
                 Section {
                     Link(destination: URL(string: "https://www.tertiaryinfotech.com/privacy")!) {
                         Label("Privacy policy", systemImage: "hand.raised")
@@ -60,6 +62,30 @@ struct AccountView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Your account will be anonymized and disabled, and you will lose access to your practice exams. Purchase records may be retained for legal and accounting purposes.")
+            }
+        }
+    }
+
+    private var securitySection: some View {
+        Section {
+            Picker(selection: $session.sessionLength) {
+                ForEach(SessionLength.allCases) { Text($0.label).tag($0) }
+            } label: {
+                Label("Stay signed in", systemImage: "clock")
+            }
+            if Biometrics.isAvailable || session.biometricUnlock {
+                Toggle(isOn: Binding(
+                    get: { session.biometricUnlock },
+                    set: { on in Task { await session.setBiometricUnlock(on) } }
+                )) {
+                    Label("Unlock with \(Biometrics.name)", systemImage: Biometrics.symbol)
+                }
+            }
+        } header: {
+            Text("Security")
+        } footer: {
+            if let expiry = session.sessionExpiry {
+                Text("You'll stay signed in until \(expiry.formatted(date: .abbreviated, time: .shortened)). Changing this counts from now.")
             }
         }
     }

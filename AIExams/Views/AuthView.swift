@@ -65,6 +65,8 @@ struct AuthView: View {
                 }
                 .appCard(padding: 20)
 
+                stayingSignedIn
+
                 Text("Use the same account as the Tertiary Exams website. Your practice exams appear here automatically.")
                     .font(.footnote)
                     .foregroundStyle(Theme.mutedInk)
@@ -188,6 +190,22 @@ struct AuthView: View {
             }
             .disabled(isBusy)
         }
+    }
+
+    /// Same setting as Account → Security → Stay signed in.
+    private var stayingSignedIn: some View {
+        HStack(spacing: 6) {
+            Text("Stay signed in for")
+                .foregroundStyle(Theme.mutedInk)
+            Picker("Stay signed in for", selection: $session.sessionLength) {
+                ForEach(SessionLength.allCases) { Text($0.label).tag($0) }
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .accessibilityIdentifier("stay-signed-in")
+        }
+        .font(.subheadline)
+        .accessibilityElement(children: .contain)
     }
 
     private var passwordStep: some View {

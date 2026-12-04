@@ -42,6 +42,11 @@ The Xcode project is generated from [project.yml](project.yml) with **XcodeGen**
 # Regenerate the Xcode project after editing project.yml
 xcodegen generate
 
+# Unit + UI tests on the project's own simulators (iPhone and iPad)
+xcodebuild test -project AIExams.xcodeproj -scheme AIExams \
+  -destination 'platform=iOS Simulator,name=AI Exams iPhone 17 Pro Max' \
+  -destination 'platform=iOS Simulator,name=AI Exams iPad Pro 13' -derivedDataPath build/test
+
 # Build for the simulator (no signing)
 xcodebuild -project AIExams.xcodeproj -scheme AIExams \
   -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO
@@ -94,6 +99,18 @@ Foundation, SwiftUI, and `URLSession`.
   the **Keychain** ([Keychain.swift](AIExams/Services/Keychain.swift)), user profile in
   UserDefaults; tokens from ≤1.2 (UserDefaults) are migrated on launch. Mobile tokens last
   30 days; there is no refresh flow — a 401 signs the user out.
+- **Stay signed in + Face ID (1.8)** — [SessionPolicy.swift](AIExams/Services/SessionPolicy.swift)
+  holds `SessionLength` (1/3/7/30 days, default 30) and the pure timing rules (unit-tested in
+  `AIExamsTests`); `Biometrics` wraps LocalAuthentication (`.deviceOwnerAuthentication`, so the
+  passcode is the fallback). `SessionStore` stores `sessionStart`, signs out when the chosen
+  length has passed (checked at launch and on every return to `.active`; a change counts from
+  now) and sets `isLocked` on cold launch and after ≥30 s in the background when Face ID unlock
+  is on. [LockView.swift](AIExams/Views/LockView.swift)'s `.lockOverlay()` is applied to the root
+  **and** the exam full-screen cover, so the lock is above everything. The one-time "Unlock with
+  Face ID?" offer after sign-in is suppressed for `-ui-testing` and `SHOT_ROUTE` runs.
+  These are client-side only: the server token still lasts 30 days.
+- **Ticket sign-in** — `aiexams://signin?ticket=…` (from the TC LMS app) → `POST
+  /api/mobile/auth/ticket`. The website endpoint was not yet deployed when 1.8 shipped.
 
 ### Exam runtime
 - [AIExams/Views/ExamRunnerView.swift](AIExams/Views/ExamRunnerView.swift) — mirrors the
@@ -117,6 +134,10 @@ Foundation, SwiftUI, and `URLSession`.
   hardcoding colors so the look stays consistent.
 
 ## Conventions & gotchas
+
+- **Simulator runs that need to stay signed in must be code-signed** (the default ad-hoc
+  simulator signing). A `CODE_SIGNING_ALLOWED=NO` build can't write the Keychain, so the token
+  is lost on relaunch and the app looks signed out.
 
 - **Edit `project.yml`, then `xcodegen generate`.** Don't hand-edit `project.pbxproj`;
   it's regenerated and not the source of truth.

@@ -23,7 +23,13 @@ targets:
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIUserInterfaceStyle: Light
+        # aiexams://signin?ticket=… from the TC LMS apps ("Open Practice Exam", one-time sign-in).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.tertiaryinfotech.aiexams.signin
+            CFBundleURLSchemes:
+              - aiexams
         ITSAppUsesNonExemptEncryption: false
+        NSFaceIDUsageDescription: "AI Exams uses Face ID to unlock the app, so only you can open your practice exams."
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:
@@ -42,7 +48,36 @@ targets:
         DEVELOPMENT_TEAM: GU9WTSTX9M
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CURRENT_PROJECT_VERSION: 20
-        MARKETING_VERSION: "1.7"
+        CURRENT_PROJECT_VERSION: 21
+        MARKETING_VERSION: "1.8"
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
+    scheme:
+      testTargets:
+        - AIExamsTests
+        - AIExamsUITests
+  AIExamsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - AIExamsTests
+    dependencies:
+      - target: AIExams
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tertiaryinfotech.aiexams.tests
+        DEVELOPMENT_TEAM: GU9WTSTX9M
+        GENERATE_INFOPLIST_FILE: YES
+  AIExamsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - AIExamsUITests
+    dependencies:
+      - target: AIExams
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tertiaryinfotech.aiexams.uitests
+        DEVELOPMENT_TEAM: GU9WTSTX9M
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AIExams

@@ -47,6 +47,11 @@ struct APIClient {
                        body: AppleSignInBody(identityToken: identityToken, nonce: nonce, fullName: fullName), authorized: false)
     }
 
+    /// One-time sign-in ticket from the TC LMS app (aiexams://signin?ticket=…).
+    func redeemTicket(_ ticket: String) async throws -> AuthResponse {
+        try await send("/api/mobile/auth/ticket", method: "POST", body: ["ticket": ticket], authorized: false)
+    }
+
     // MARK: Exams
 
     func library() async throws -> LibraryResponse {
