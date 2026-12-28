@@ -37,7 +37,7 @@ catalog, checkout or admin features.
 - **Practice mode** — check each answer for the explanation and exam domain.
 - **Results** — PASS/FAIL, per-domain breakdown, full answer review, Retake.
 - **History** — best/average/latest per certification and every attempt.
-- **Account** — Security (stay signed in, Face ID), sign out, delete account, privacy policy.
+- **Account** — Security (stay signed in, Face ID), sign out, delete account, privacy policy, terms of use.
 
 ## Build
 

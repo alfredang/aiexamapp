@@ -63,8 +63,8 @@ xcrun devicectl device install app --device <device-udid> \
 
 App Store archive / upload is handled by the `app-store-submission` skill in
 [.claude/skills/app-store-submission/](.claude/skills/app-store-submission/) plus
-[ExportOptions.plist](ExportOptions.plist) (manual signing, `Apple Distribution`,
-profile `AI Exams App Store`). Bump `CURRENT_PROJECT_VERSION` / `MARKETING_VERSION` in
+[ExportOptions.plist](ExportOptions.plist) (manual signing by certificate SHA-1,
+profile `AI Exams App Store 2026-12`). Bump `CURRENT_PROJECT_VERSION` / `MARKETING_VERSION` in
 [project.yml](project.yml) per release.
 
 ## Architecture
@@ -141,8 +141,9 @@ Foundation, SwiftUI, and `URLSession`.
 
 - **Edit `project.yml`, then `xcodegen generate`.** Don't hand-edit `project.pbxproj`;
   it's regenerated and not the source of truth.
-- **App icon**: `Assets.xcassets/AppIcon.appiconset` holds `AppIcon-1024.png` (+ an SVG
-  source). The submission skill has `scripts/make_app_icon.swift` for regeneration.
+- **App icon**: "TIA" over "Exams", TC LMS SG style. `swift scripts/make_icon.swift <out.png>
+  [size] [--foreground]` draws `Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`;
+  `--foreground` is the lettering for the Android adaptive icon.
 - **Privacy**: [AIExams/PrivacyInfo.xcprivacy](AIExams/PrivacyInfo.xcprivacy) must stay
   accurate for App Review. `ITSAppUsesNonExemptEncryption` is set false in `project.yml`.
 - **Account deletion** is implemented (`APIClient.deleteAccount` → `DELETE

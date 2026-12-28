@@ -34,6 +34,9 @@ struct AccountView: View {
                     Link(destination: URL(string: "https://www.tertiaryinfotech.com/privacy")!) {
                         Label("Privacy policy", systemImage: "hand.raised")
                     }
+                    Link(destination: URL(string: "https://www.tertiaryinfotech.com/terms")!) {
+                        Label("Terms of use", systemImage: "doc.text")
+                    }
                     LabeledContent("Version", value: version)
                 }
 

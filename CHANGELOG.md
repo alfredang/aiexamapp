@@ -8,6 +8,18 @@ land here, not in App Store Connect.
 
 ## [Unreleased]
 
+## [1.9] - 2026-12-29 (build 22)
+
+**What's New (user-facing):**
+> New app icon: TIA Exams, in the same style as our other Tertiary apps. The Terms of use are now linked in Account.
+
+### Changed
+- New app icon: "TIA" over "Exams" on deep blue, matching TC LMS SG. It is drawn by
+  `scripts/make_icon.swift`; the old answer-sheet SVG source is gone. The app's name is unchanged.
+
+### Added
+- Terms of use link in Account, under Privacy policy.
+
 ## [1.8] - 2026-12-04 (build 21)
 
 **What's New (user-facing):**

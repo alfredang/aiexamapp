@@ -9,10 +9,10 @@
 	<key>provisioningProfiles</key>
 	<dict>
 		<key>com.tertiaryinfotech.aiexams</key>
-		<string>AI Exams App Store</string>
+		<string>AI Exams App Store 2026-12</string>
 	</dict>
 	<key>signingCertificate</key>
-	<string>Apple Distribution</string>
+	<string>D80A742FBC9E624C70CD20DB3CBC9713F27EEB3E</string>
 	<key>signingStyle</key>
 	<string>manual</string>
 	<key>stripSwiftSymbols</key>
