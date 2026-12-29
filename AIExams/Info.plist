@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>AI Exams</string>
+	<string>TIA Exams</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconName</key>
@@ -36,7 +36,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSFaceIDUsageDescription</key>
-	<string>AI Exams uses Face ID to unlock the app, so only you can open your practice exams.</string>
+	<string>TIA Exams uses Face ID to unlock the app, so only you can open your practice exams.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

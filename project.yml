@@ -16,7 +16,7 @@ targets:
     info:
       path: AIExams/Info.plist
       properties:
-        CFBundleDisplayName: "AI Exams"
+        CFBundleDisplayName: "TIA Exams"
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
@@ -29,7 +29,7 @@ targets:
             CFBundleURLSchemes:
               - aiexams
         ITSAppUsesNonExemptEncryption: false
-        NSFaceIDUsageDescription: "AI Exams uses Face ID to unlock the app, so only you can open your practice exams."
+        NSFaceIDUsageDescription: "TIA Exams uses Face ID to unlock the app, so only you can open your practice exams."
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:
@@ -48,7 +48,7 @@ targets:
         DEVELOPMENT_TEAM: GU9WTSTX9M
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CURRENT_PROJECT_VERSION: 22
+        CURRENT_PROJECT_VERSION: 23
         MARKETING_VERSION: "1.9"
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false

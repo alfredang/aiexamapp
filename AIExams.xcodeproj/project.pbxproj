@@ -353,7 +353,7 @@
 				CODE_SIGN_ENTITLEMENTS = AIExams/AIExams.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = GU9WTSTX9M;
 				INFOPLIST_FILE = AIExams/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -375,7 +375,7 @@
 				CODE_SIGN_ENTITLEMENTS = AIExams/AIExams.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = GU9WTSTX9M;
 				INFOPLIST_FILE = AIExams/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

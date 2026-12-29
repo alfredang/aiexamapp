@@ -41,7 +41,7 @@ struct MainTabView: View {
             Button("Turn on") { Task { await session.setBiometricUnlock(true) } }
             Button("Not now", role: .cancel) { Task { await session.setBiometricUnlock(false) } }
         } message: {
-            Text("Use \(Biometrics.name) to open AI Exams, so no one else can see your exams on this device. You can change this in Account.")
+            Text("Use \(Biometrics.name) to open TIA Exams, so no one else can see your exams on this device. You can change this in Account.")
         }
     }
 }

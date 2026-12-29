@@ -141,7 +141,7 @@ final class SessionStore: ObservableObject {
         guard !isAuthenticating else { return }
         isAuthenticating = true
         defer { isAuthenticating = false }
-        if await Biometrics.authenticate(reason: "Turn on \(Biometrics.name) to open AI Exams") {
+        if await Biometrics.authenticate(reason: "Turn on \(Biometrics.name) to open TIA Exams") {
             biometricUnlock = true
         }
     }

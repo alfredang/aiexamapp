@@ -13,7 +13,7 @@ struct LockView: View {
                 .resizable()
                 .frame(width: 72, height: 72)
                 .accessibilityHidden(true)
-            Text("AI Exams is locked")
+            Text("TIA Exams is locked")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(Theme.ink)
             if let email = session.user?.email {

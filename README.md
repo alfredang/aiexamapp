@@ -1,4 +1,4 @@
-# AI Exams iOS
+# TIA Exams iOS
 
 Native SwiftUI client for Tertiary Exams mobile practice.
 
@@ -11,7 +11,7 @@ Native SwiftUI client for Tertiary Exams mobile practice.
 Android counterpart: [aiexamapp_android](https://github.com/alfredang/aiexamapp_android) — same design and features, live on [Google Play](https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.aiexams) as `sg.com.tertiarycourses.aiexams`.
 
 <p>
-  <img src="docs/app-screenshot.png" alt="AI Exams — My Exams" width="280">
+  <img src="docs/app-screenshot.png" alt="TIA Exams — My Exams" width="280">
 </p>
 
 ## Scope

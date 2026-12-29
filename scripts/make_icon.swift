@@ -4,7 +4,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-// AI Exams app icon: "TIA" monogram over "Exams" on the deep-blue brand gradient (same style as TC LMS SG).
+// TIA Exams app icon: "TIA" monogram over "Exams" on the deep-blue brand gradient (same style as TC LMS SG).
 // Opaque sRGB Core Graphics context + ImageIO export (no alpha, never the
 // NSImage path, which has produced all-black icons).
 //

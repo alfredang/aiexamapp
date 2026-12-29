@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **AI Exams** are documented here. The format follows
+All notable changes to **TIA Exams** are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The section matching the
 `MARKETING_VERSION` being submitted is published verbatim as the App Store
 **What's New** by the `ios-auto-release` CI pipeline (`scripts/ci_submit.py`); edits
@@ -8,14 +8,16 @@ land here, not in App Store Connect.
 
 ## [Unreleased]
 
-## [1.9] - 2026-12-29 (build 22)
+## [1.9] - 2026-12-29 (build 23)
 
 **What's New (user-facing):**
-> New app icon: TIA Exams, in the same style as our other Tertiary apps. The Terms of use are now linked in Account.
+> AI Exams is now TIA Exams, with a new name and a new app icon in the same style as our other Tertiary apps. The Terms of use are now linked in Account.
 
 ### Changed
 - New app icon: "TIA" over "Exams" on deep blue, matching TC LMS SG. It is drawn by
-  `scripts/make_icon.swift`; the old answer-sheet SVG source is gone. The app's name is unchanged.
+  `scripts/make_icon.swift`; the old answer-sheet SVG source is gone.
+- The app is now called "TIA Exams" on the home screen and in the Face ID and lock messages
+  (it was "AI Exams"). Build 22, with the new icon and the old name, was replaced before review.
 
 ### Added
 - Terms of use link in Account, under Privacy policy.

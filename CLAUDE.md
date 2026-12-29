@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**AI Exams** — a pure-native iOS (SwiftUI) client for the Tertiary Exams practice-exam
+**TIA Exams** (called "AI Exams" up to 1.8) — a pure-native iOS (SwiftUI) client for the Tertiary Exams practice-exam
 platform. There is **no backend code in this repo**. The app is a thin client that talks
 to the production REST API at `https://exams.tertiaryinfotech.com` over the
 `/api/mobile/*` endpoints. The web app / backend lives in a separate repository.
