@@ -6,7 +6,7 @@ Native SwiftUI client for Tertiary Exams mobile practice.
   <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="48">
 </a>
 
-**Now live on the App Store** → [Certificate Practice Exams](https://apps.apple.com/us/app/id6781995308)
+**Now live on the App Store** → [TIA Exams](https://apps.apple.com/us/app/id6781995308)
 
 Android counterpart: [aiexamapp_android](https://github.com/alfredang/aiexamapp_android) — same design and features, live on [Google Play](https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.aiexams) as `sg.com.tertiarycourses.aiexams`.
 

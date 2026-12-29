@@ -18,6 +18,8 @@ land here, not in App Store Connect.
   `scripts/make_icon.swift`; the old answer-sheet SVG source is gone.
 - The app is now called "TIA Exams" on the home screen and in the Face ID and lock messages
   (it was "AI Exams"). Build 22, with the new icon and the old name, was replaced before review.
+- The App Store title is now "TIA Exams" (it was "Certificate Practice Exams"), matching Google
+  Play. The subtitle stays "AI practice exams". Same build 23, resubmitted.
 
 ### Added
 - Terms of use link in Account, under Privacy policy.
